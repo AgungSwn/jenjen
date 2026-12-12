@@ -140,6 +140,22 @@
     .ringkas { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; }
     .ringkas.total { font-weight: 600; font-size: 17px; padding-top: 10px; border-top: 1px dashed var(--krem-tua); margin-top: 6px; }
     .ringkas .hemat { color: var(--merah); }
+    /* Daftar pelanggan pertama kali */
+    #daftarAwal { position: fixed; inset: 0; z-index: 60; background: var(--krem); overflow-y: auto; display: none; }
+    #daftarAwal.tampil { display: block; }
+    #daftarAwal .isi { max-width: 480px; margin: 0 auto; padding: 0 0 40px; }
+    #daftarAwal .kepala-daftar { background: var(--coklat); color: var(--krem); padding: 28px 20px 26px; border-radius: 0 0 24px 24px; text-align: center; }
+    #daftarAwal .kepala-daftar h2 { margin: 10px 0 4px; font-size: 21px; }
+    #daftarAwal .kepala-daftar p { margin: 0; font-size: 13px; opacity: .8; }
+    #daftarAwal .kepala-daftar .lencana { margin: 0 auto; width: 56px; height: 56px; }
+    #daftarAwal .lencana img { width: 32px; }
+    #daftarAwal form { padding: 6px 18px 0; }
+    .kotak-lokasi { background: var(--putih); border: 1.5px dashed var(--garis); border-radius: 14px; padding: 12px; }
+    .kotak-lokasi.ok { border-style: solid; border-color: var(--emas); }
+    .kotak-lokasi iframe { width: 100%; height: 160px; border: 0; border-radius: 10px; display: block; margin-bottom: 8px; }
+    .kotak-lokasi .btn-lokasi { width: 100%; border: 1.5px solid var(--coklat); background: transparent; color: var(--coklat); padding: 11px; border-radius: 12px; font-weight: 600; font-size: 14px; }
+    .kotak-lokasi .status-lokasi { font-size: 12px; opacity: .75; margin-top: 8px; }
+    .kotak-lokasi .link-manual { border: none; background: none; color: var(--coklat-muda); text-decoration: underline; font-size: 12px; padding: 8px 0 0; }
     .info-kecil { font-size: 12px; opacity: .7; margin: 4px 0 10px; }
     .info-gratis { background: var(--krem-tua); border-radius: 10px; padding: 8px 12px; font-size: 12px; margin: 10px 0; }
     label.l { display: block; font-size: 13px; font-weight: 500; margin: 14px 0 6px; }
@@ -334,6 +350,16 @@
     <button data-tab="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Akun</span></button>
   </nav>
 
+  <section id="daftarAwal" aria-modal="true" role="dialog">
+  <div class="isi">
+    <div class="kepala-daftar"><span class="lencana"><img alt="" src="data:image/png;base64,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" ></span>
+      <h2>Selamat datang!</h2>
+      <p>Isi data sekali saja. Berikutnya langsung belanja tanpa isi ulang.</p>
+    </div>
+    <div id="formDaftarAwal"></div>
+  </div>
+</section>
+
   <div class="lapisan" id="lapisan" onclick="tutupPanel()"></div>
   <section class="panel" id="panel" role="dialog" aria-modal="true">
     <div class="pegangan"></div>
@@ -345,7 +371,8 @@
   var KERANJANG = {};
   var VOUCHER = { kode: '', diskon: 0 };
   var kategoriAktif = 'Semua';
-  var KUNCI_PEMBELI = 'jenjen_pembeli', KUNCI_RIWAYAT = 'jenjen_riwayat';
+  var KUNCI_PEMBELI = 'jenjen_pembeli', KUNCI_RIWAYAT = 'jenjen_riwayat', KUNCI_TOKEN = 'jenjen_token';
+  var LOKASI = {}; // lokasi yang sedang diisi di form pelanggan: {lat, lng} atau {maps}
 
   function rp(n) { return 'Rp' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -363,7 +390,7 @@
         if (TOKO.alamat) { $('alamat').textContent = TOKO.alamat; $('footerAlamat').textContent = TOKO.alamat; }
         if (TOKO.nama_toko) $('footerNama').textContent = TOKO.nama_toko;
         $('jam').textContent = TOKO.jam_buka || '';
-        if (pertama) { KERANJANG = bacaLokal('jenjen_keranjang', {}); renderBanner(); }
+        if (pertama) { KERANJANG = bacaLokal('jenjen_keranjang', {}); renderBanner(); cekPelanggan(); }
         bersihkanKeranjang(); renderKategori(); renderGrid(); renderBar(); renderKeranjang();
         if (tabAktif === 'akun') renderAkun();
       })
@@ -652,10 +679,11 @@
     var data = {
       nama: $('nama').value.trim(), hp: $('hp').value.trim(), alamat: $('alamatKirim').value.trim(),
       catatan: $('catatan').value.trim(), wilayah: $('wilayah').value, bayar: bayar ? bayar.value : '',
-      voucher: VOUCHER.kode,
+      voucher: VOUCHER.kode, pelanggan: bacaLokal(KUNCI_TOKEN, ''),
       items: Object.keys(KERANJANG).map(function (id) { return { id: id, qty: KERANJANG[id] }; })
     };
-    tulisLokal(KUNCI_PEMBELI, { nama: data.nama, hp: data.hp, alamat: data.alamat, wilayah: data.wilayah, bayar: data.bayar });
+    var lama = bacaLokal(KUNCI_PEMBELI, {});
+    lama.wilayah = data.wilayah; lama.bayar = data.bayar; tulisLokal(KUNCI_PEMBELI, lama);
     var btn = $('btnKirim'), galat = $('galat');
     btn.disabled = true; btn.textContent = 'Menyimpan pesanan...'; galat.style.display = 'none';
 
@@ -731,29 +759,113 @@
     }).getStatusPesanan(daftar.map(function (o) { return { id: o.id, hp: o.hp }; }));
   }
 
+  /* ---------- Pelanggan (daftar sekali, masuk otomatis tanpa PIN) ---------- */
+  function formPelanggan(d, tombol) {
+    LOKASI = d.lat != null ? { lat: d.lat, lng: d.lng } : (d.maps ? { maps: d.maps } : {});
+    return '<label class="l" for="pNama">Nama</label><input class="f" id="pNama" required maxlength="60" autocomplete="name" value="' + esc(d.nama) + '">' +
+      '<label class="l" for="pHp">No. WhatsApp</label><input class="f" id="pHp" type="tel" inputmode="tel" required maxlength="16" autocomplete="tel" placeholder="08xxxxxxxxxx" value="' + esc(d.hp) + '">' +
+      '<label class="l" for="pWil">Wilayah pengiriman</label><select class="f" id="pWil" required><option value="">Pilih wilayah...</option>' +
+        ONGKIR.map(function (o) { return '<option' + (d.wilayah === o.wilayah ? ' selected' : '') + '>' + esc(o.wilayah) + '</option>'; }).join('') + '</select>' +
+      '<label class="l" for="pAlamat">Alamat lengkap</label><textarea class="f" id="pAlamat" required maxlength="300" autocomplete="street-address" placeholder="Jalan, RT/RW, kelurahan, patokan">' + esc(d.alamat) + '</textarea>' +
+      '<label class="l">Lokasi di peta</label><div class="kotak-lokasi" id="kotakLokasi"></div>' +
+      '<div class="galat" id="galatPelanggan"></div>' +
+      '<button class="btn-utama" id="btnPelanggan" type="submit">' + tombol + '</button>';
+  }
+  function renderLokasi() {
+    var el = $('kotakLokasi'); if (!el) return;
+    var ada = LOKASI.lat != null || LOKASI.maps;
+    el.className = 'kotak-lokasi' + (ada ? ' ok' : '');
+    var peta = '';
+    if (LOKASI.lat != null) {
+      var d = 0.004, bb = [LOKASI.lng - d, LOKASI.lat - d, LOKASI.lng + d, LOKASI.lat + d].join(',');
+      peta = '<iframe loading="lazy" title="Peta lokasi" src="https://www.openstreetmap.org/export/embed.html?bbox=' + bb + '&layer=mapnik&marker=' + LOKASI.lat + ',' + LOKASI.lng + '"></iframe>';
+    }
+    el.innerHTML = peta +
+      '<button type="button" class="btn-lokasi" onclick="ambilLokasi()">📍 ' + (LOKASI.lat != null ? 'Perbarui lokasi saya' : 'Pakai lokasi saya sekarang') + '</button>' +
+      '<div class="status-lokasi" id="statusLokasi">' + (LOKASI.lat != null ? '✓ Lokasi tersimpan. Kurir bisa langsung membuka peta.'
+        : LOKASI.maps ? '✓ Link Google Maps tersimpan.' : 'Tekan tombol di atas saat berada di rumah, lalu izinkan akses lokasi.') + '</div>' +
+      '<div id="wadahManual"><button type="button" class="link-manual" onclick="isiLinkMaps()">atau tempel link Google Maps</button></div>';
+  }
+  function ambilLokasi() {
+    var st = $('statusLokasi');
+    if (!navigator.geolocation) { st.textContent = 'HP ini tidak mendukung lokasi. Tempel link Google Maps saja.'; isiLinkMaps(); return; }
+    st.textContent = 'Mencari lokasi...';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      LOKASI = { lat: +pos.coords.latitude.toFixed(6), lng: +pos.coords.longitude.toFixed(6) };
+      renderLokasi();
+    }, function () {
+      st.textContent = 'Lokasi tidak bisa diambil (izin ditolak atau GPS mati). Nyalakan lokasi, atau tempel link Google Maps.';
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  }
+  function isiLinkMaps() {
+    $('wadahManual').innerHTML = '<input class="f" id="pMaps" style="margin-top:8px" placeholder="https://maps.app.goo.gl/..." value="' + esc(LOKASI.maps || '') + '">' +
+      '<div class="status-lokasi">Buka Google Maps, tekan lama di rumahmu, pilih Bagikan, lalu salin link-nya ke sini.</div>';
+    $('pMaps').addEventListener('change', function () { var v = this.value.trim(); if (v) { LOKASI = { maps: v }; $('statusLokasi').textContent = '✓ Link Google Maps tersimpan.'; $('kotakLokasi').className = 'kotak-lokasi ok'; } });
+    $('pMaps').focus();
+  }
+  function dataFormPelanggan() {
+    var m = $('pMaps'); if (m && m.value.trim() && LOKASI.lat == null) LOKASI = { maps: m.value.trim() };
+    return { nama: $('pNama').value.trim(), hp: $('pHp').value.trim(), wilayah: $('pWil').value, alamat: $('pAlamat').value.trim(),
+      lat: LOKASI.lat, lng: LOKASI.lng, maps: LOKASI.maps || '' };
+  }
+  function simpanLokalPelanggan(p) {
+    var d = bacaLokal(KUNCI_PEMBELI, {});
+    d.nama = p.nama; d.hp = p.hp; d.alamat = p.alamat; d.wilayah = p.wilayah || d.wilayah; d.lat = p.lat; d.lng = p.lng; d.maps = p.maps;
+    tulisLokal(KUNCI_PEMBELI, d);
+  }
+  function kirimFormPelanggan(e, fn, args, selesai) {
+    e.preventDefault();
+    var g = $('galatPelanggan'), b = $('btnPelanggan'), teks = b.textContent;
+    var data = dataFormPelanggan();
+    if (data.lat == null && !data.maps) { g.textContent = 'Tandai lokasi rumah di peta dulu.'; g.style.display = 'block'; return; }
+    g.style.display = 'none'; b.disabled = true; b.textContent = 'Menyimpan...';
+    google.script.run
+      .withSuccessHandler(function (r) { b.disabled = false; b.textContent = teks; selesai(r); })
+      .withFailureHandler(function (err) { b.disabled = false; b.textContent = teks; g.textContent = pesanGalat(err); g.style.display = 'block'; })
+      [fn].apply(null, args.concat([data]));
+  }
+
+  function tampilDaftarAwal() {
+    var d = bacaLokal(KUNCI_PEMBELI, {});
+    $('formDaftarAwal').innerHTML = '<form onsubmit="daftarAwal(event)">' + formPelanggan(d, 'Mulai belanja') + '</form>';
+    renderLokasi();
+    $('daftarAwal').classList.add('tampil');
+  }
+  function daftarAwal(e) {
+    kirimFormPelanggan(e, 'daftarPelanggan', [], function (r) {
+      tulisLokal(KUNCI_TOKEN, r.token); simpanLokalPelanggan(r.pelanggan);
+      $('daftarAwal').classList.remove('tampil'); $('formDaftarAwal').innerHTML = '';
+      toast('Halo, ' + r.pelanggan.nama.split(' ')[0] + '! Selamat belanja.');
+      if (tabAktif === 'akun') renderAkun();
+    });
+  }
+  /** Saat toko dibuka: pakai data yang tersimpan, atau minta isi data sekali. */
+  function cekPelanggan() {
+    var token = bacaLokal(KUNCI_TOKEN, '');
+    if (!token) { tampilDaftarAwal(); return; }
+    google.script.run.withSuccessHandler(function (p) {
+      if (p) { simpanLokalPelanggan(p); if (tabAktif === 'akun') renderAkun(); }
+      else { tulisLokal(KUNCI_TOKEN, ''); tampilDaftarAwal(); }
+    }).masukPelanggan(token);
+  }
+
   /* ---------- Akun ---------- */
   function renderAkun() {
     var d = bacaLokal(KUNCI_PEMBELI, {});
     var wa = TOKO.whatsapp ? 'https://wa.me/' + TOKO.whatsapp + '?text=' + encodeURIComponent('Halo ' + (TOKO.nama_toko || 'JENJEN SNACK') + ', saya mau tanya.') : '';
     $('isiAkun').innerHTML =
       '<div class="kartu-info"><h3>' + (d.nama ? 'Halo, ' + esc(d.nama.split(' ')[0]) + '!' : 'Data pembeli') + '</h3>' +
-      '<div class="info-kecil" style="margin:0">Data ini disimpan di HP ini saja, supaya checkout berikutnya otomatis terisi.</div>' +
-      '<form onsubmit="simpanAkun(event)">' +
-      '<label class="l" for="aNama">Nama</label><input class="f" id="aNama" maxlength="60" value="' + esc(d.nama) + '">' +
-      '<label class="l" for="aHp">No. WhatsApp</label><input class="f" id="aHp" type="tel" inputmode="tel" maxlength="16" placeholder="08xxxxxxxxxx" value="' + esc(d.hp) + '">' +
-      '<label class="l" for="aWil">Wilayah pengiriman</label><select class="f" id="aWil"><option value="">Pilih wilayah...</option>' +
-        ONGKIR.map(function (o) { return '<option' + (d.wilayah === o.wilayah ? ' selected' : '') + '>' + esc(o.wilayah) + '</option>'; }).join('') + '</select>' +
-      '<label class="l" for="aAlamat">Alamat lengkap</label><textarea class="f" id="aAlamat" maxlength="300" placeholder="Jalan, RT/RW, kelurahan, patokan">' + esc(d.alamat) + '</textarea>' +
-      '<button class="btn-utama" type="submit">Simpan data</button></form></div>' +
+      '<div class="info-kecil" style="margin:0">Data ini tersimpan di toko, jadi kamu tidak perlu mengisinya lagi saat pesan.</div>' +
+      '<form onsubmit="simpanAkun(event)">' + formPelanggan(d, 'Simpan perubahan') + '</form></div>' +
       '<div class="kartu-info"><h3>' + esc(TOKO.nama_toko || 'JENJEN SNACK') + '</h3>' +
       esc(TOKO.alamat || '') + '<br>' + (TOKO.jam_buka ? '<span style="opacity:.7">' + esc(TOKO.jam_buka) + '</span><br>' : '') +
       (wa ? '<a class="btn-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">Chat toko lewat WhatsApp</a>' : '') + '</div>';
+    renderLokasi();
   }
   function simpanAkun(e) {
-    e.preventDefault();
-    var d = bacaLokal(KUNCI_PEMBELI, {});
-    d.nama = $('aNama').value.trim(); d.hp = $('aHp').value.trim(); d.wilayah = $('aWil').value; d.alamat = $('aAlamat').value.trim();
-    tulisLokal(KUNCI_PEMBELI, d); toast('Data tersimpan'); renderAkun();
+    kirimFormPelanggan(e, 'ubahPelanggan', [bacaLokal(KUNCI_TOKEN, '')], function (p) {
+      simpanLokalPelanggan(p); toast('Data tersimpan'); renderAkun();
+    });
   }
 
   var toastTimer;

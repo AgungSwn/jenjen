@@ -75,3 +75,52 @@ CREATE TABLE foto (
 );
 
 CREATE TABLE login_gagal (kunci text PRIMARY KEY, jumlah integer NOT NULL DEFAULT 0, sampai timestamptz NOT NULL);
+
+-- Pelanggan: daftar sekali (nama, HP, alamat, lokasi), masuk otomatis tanpa PIN lewat token di HP pembeli.
+CREATE TABLE pelanggan (
+  id serial PRIMARY KEY,
+  token text NOT NULL UNIQUE,
+  nama text NOT NULL,
+  hp text NOT NULL UNIQUE,             -- disimpan dalam bentuk 08xxxxxxxxxx
+  alamat text NOT NULL,
+  wilayah text NOT NULL DEFAULT '',
+  lat double precision,
+  lng double precision,
+  maps text NOT NULL DEFAULT '',       -- link Google Maps lokasi pelanggan
+  dibuat timestamptz NOT NULL DEFAULT now(),
+  terakhir_aktif timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE pesanan ADD COLUMN pelanggan_id integer REFERENCES pelanggan(id) ON DELETE SET NULL, ADD COLUMN lokasi text NOT NULL DEFAULT '';
+CREATE INDEX pesanan_pelanggan_idx ON pesanan (pelanggan_id);
+
+-- Pembelian (stok masuk dari pemasok) + harga modal untuk laporan laba.
+ALTER TABLE produk ADD COLUMN harga_modal integer NOT NULL DEFAULT 0;   -- harga beli terakhir per pcs
+CREATE TABLE pembelian (
+  id serial PRIMARY KEY,
+  tanggal date NOT NULL DEFAULT (now() AT TIME ZONE 'Asia/Jakarta')::date,
+  pemasok text NOT NULL DEFAULT '',
+  catatan text NOT NULL DEFAULT '',
+  total integer NOT NULL DEFAULT 0,
+  dibuat timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE pembelian_item (
+  id serial PRIMARY KEY,
+  pembelian_id integer NOT NULL REFERENCES pembelian(id) ON DELETE CASCADE,
+  produk_id text REFERENCES produk(id) ON DELETE SET NULL,
+  nama_produk text NOT NULL,
+  qty integer NOT NULL CHECK (qty > 0),
+  harga_beli integer NOT NULL DEFAULT 0 CHECK (harga_beli >= 0)
+);
+CREATE INDEX pembelian_tanggal_idx ON pembelian (tanggal DESC);
+
+-- Pemasok (supplier)
+CREATE TABLE pemasok (
+  id serial PRIMARY KEY,
+  nama text NOT NULL UNIQUE,
+  hp text NOT NULL DEFAULT '',
+  alamat text NOT NULL DEFAULT '',
+  catatan text NOT NULL DEFAULT '',
+  aktif boolean NOT NULL DEFAULT true,
+  dibuat timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE pembelian ADD COLUMN pemasok_id integer REFERENCES pemasok(id) ON DELETE SET NULL;

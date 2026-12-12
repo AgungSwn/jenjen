@@ -15,7 +15,7 @@ fs.mkdirSync(keluar, { recursive: true });
 for (const f of fs.readdirSync(akar)) {
   if (/\.(png|jpg|jpeg|ico|svg|webp)$/i.test(f)) fs.copyFileSync(path.join(akar, f), path.join(keluar, f));
 }
-for (const f of fs.readdirSync(path.join(akar, 'static'))) fs.copyFileSync(path.join(akar, 'static', f), path.join(keluar, f));
+fs.cpSync(path.join(akar, 'static'), keluar, { recursive: true });
 
 const KEPALA = `
   <meta name="theme-color" content="#0E1F45">

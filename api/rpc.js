@@ -9,7 +9,9 @@ const BOLEH = [
   'adminLogin', 'adminLogout', 'adminDaftarProduk', 'adminSimpanProduk', 'adminUbahCepat',
   'adminHapusProduk', 'adminUnggahFoto', 'getUrlToko',
   'adminDaftarPesanan', 'adminUbahStatusPesanan', 'adminImpor',
-  'adminAmbilPengaturan', 'adminSimpanPengaturan'
+  'adminAmbilPengaturan', 'adminSimpanPengaturan',
+  'daftarPelanggan', 'masukPelanggan', 'ubahPelanggan', 'adminDaftarPelanggan',
+  'adminSimpanPembelian', 'adminDaftarPembelian', 'adminHapusPembelian', 'adminLaporan', 'adminDashboard', 'adminSimpanPemasok'
 ];
 
 
