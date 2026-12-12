@@ -4,7 +4,7 @@
   <base target="_top">
   <meta charset="utf-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       /* Tema biru tua & emas (nama variabel lama tetap dipakai) */
@@ -15,7 +15,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: var(--krem); color: var(--coklat); font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; }
     body { max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
-    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+    h1, h2, h3, .serif { font-family: 'Poppins', system-ui, sans-serif; }
     button { font-family: inherit; cursor: pointer; }
 
     /* Header ala marketplace */
@@ -30,7 +30,7 @@
     .badge { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--emas); color: var(--coklat); font-size: 11px; font-weight: 600; display: none; align-items: center; justify-content: center; }
     .badge.ada { display: flex; }
     .sapa { margin: 14px 16px 0; font-size: 13px; }
-    .sapa b { font-family: 'Playfair Display', serif; font-size: 17px; display: block; }
+    .sapa b { font-family: 'Poppins', system-ui, sans-serif; font-size: 17px; display: block; }
     .sapa span { opacity: .7; }
     .judul-bagian { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 16px 4px; }
     .judul-bagian h3 { margin: 0; font-size: 18px; }
@@ -99,7 +99,7 @@
     .kartu { background: var(--putih); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 8px rgba(14,31,69,.08); display: flex; flex-direction: column; cursor: pointer; }
     .foto { aspect-ratio: 1; background: var(--krem-tua); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .foto .inisial { font-family: 'Playfair Display', serif; font-size: 34px; opacity: .45; }
+    .foto .inisial { font-family: 'Poppins', system-ui, sans-serif; font-size: 34px; opacity: .45; }
     .habis { position: absolute; inset: 0; background: var(--krem-tua); display: flex; align-items: center; justify-content: center; font-weight: 600; z-index: 2; }
     .label { position: absolute; top: 8px; left: 8px; z-index: 1; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--coklat); color: var(--krem); }
     .label.Terlaris { background: var(--emas); color: var(--coklat); }
@@ -266,6 +266,10 @@
     #toast { font-size: 12.5px !important; padding: 9px 14px !important; border-radius: 999px !important; box-shadow: 0 8px 20px rgba(14,31,69,.25); }
     .baris-harga:has(.qty) { flex-direction: column; align-items: stretch; gap: 8px; }
     .baris-harga:has(.qty) .qty { justify-content: space-between; }
+    h1, h2, h3, .serif { font-weight: 600; letter-spacing: -.2px; }
+    .sapa b { font-size: 20px; }
+    .slide h3 { font-size: 19px; }
+    .judul-hal { font-size: 22px; }
   </style>
 </head>
 <body>

@@ -3,14 +3,14 @@
 <head>
   <base target="_top">
   <meta charset="utf-8">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --coklat: #0E1F45; --coklat-muda: #2B4378; --emas: #C9A24E; --krem: #F6F4EF; --krem-tua: #E9E4D8; --putih: #FFFFFF; --merah: #C4462B; --hijau: #2F7A3A; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: var(--krem); color: var(--coklat); font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; }
     html, body { overflow-x: hidden; }
     body { max-width: 520px; margin: 0 auto; min-height: 100vh; padding-bottom: 100px; }
-    h1, h2, .serif { font-family: 'Fraunces', Georgia, serif; }
+    h1, h2, .serif { font-family: 'Poppins', system-ui, sans-serif; }
     button { font-family: inherit; cursor: pointer; }
     .tersembunyi { display: none !important; }
 
@@ -27,7 +27,7 @@
     .atas a, .atas button { color: var(--krem); background: rgba(255,255,255,.12); border: none; font-size: 12px; padding: 7px 11px; border-radius: 999px; text-decoration: none; }
     .ringkasan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 16px 4px; }
     .ringkasan div { background: var(--putih); border-radius: 12px; padding: 10px 6px; text-align: center; }
-    .ringkasan b { display: block; font-size: 20px; font-family: 'Fraunces', serif; }
+    .ringkasan b { display: block; font-size: 20px; font-family: 'Poppins', system-ui, sans-serif; }
     .ringkasan span { font-size: 11px; opacity: .7; }
     .ringkasan .waspada b { color: var(--merah); }
     .alat { padding: 10px 16px 4px; }
@@ -40,7 +40,7 @@
     .daftar { padding: 8px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .item { background: var(--putih); border-radius: 14px; padding: 10px; display: flex; gap: 10px; align-items: center; box-shadow: 0 2px 6px rgba(14,31,69,.06); }
     .item.mati { opacity: .55; }
-    .thumb { width: 58px; height: 58px; border-radius: 10px; background: var(--krem-tua) center/cover no-repeat; flex: none; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 22px; color: rgba(14,31,69,.45); }
+    .thumb { width: 58px; height: 58px; border-radius: 10px; background: var(--krem-tua) center/cover no-repeat; flex: none; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', system-ui, sans-serif; font-size: 22px; color: rgba(14,31,69,.45); }
     .info { flex: 1; min-width: 0; cursor: pointer; }
     .info .nm { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .info .hg { font-size: 13px; color: var(--coklat-muda); font-weight: 600; }
@@ -97,16 +97,17 @@
     .psn .kepala b { font-size: 14px; }
     .psn .wkt { font-size: 11px; opacity: .6; }
     .psn pre { font-family: inherit; white-space: pre-wrap; margin: 8px 0; background: var(--krem); padding: 8px 10px; border-radius: 10px; font-size: 12px; }
-    .psn .total { font-weight: 700; font-family: 'Fraunces', serif; font-size: 16px; }
+    .psn .total { font-weight: 700; font-family: 'Poppins', system-ui, sans-serif; font-size: 16px; }
     .psn .aksi { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
     .psn select { flex: 1; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--krem-tua); background: var(--putih); font: inherit; color: var(--coklat); }
     .psn a.wa { background: #25D366; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 12px; }
     .st { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--krem-tua); }
     .st-Baru { background: var(--emas); } .st-Selesai { background: #CFE8D2; color: var(--hijau); } .st-Batal { background: #FBE3DC; color: var(--merah); }
     .omzet { margin: 12px 16px 0; background: var(--coklat); color: var(--krem); border-radius: 14px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .omzet b { font-family: 'Fraunces', serif; font-size: 20px; }
+    .omzet b { font-family: 'Poppins', system-ui, sans-serif; font-size: 20px; }
     .form-atur { padding: 6px 16px 30px; }
     #toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: var(--coklat); color: var(--krem); padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 50; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90%; text-align: center; }
+    h1, h2, .serif { font-weight: 600; letter-spacing: -.2px; }
   </style>
 </head>
 <body>
