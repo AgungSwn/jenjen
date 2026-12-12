@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --coklat: #4C2C15; --coklat-muda: #7A4E2D; --emas: #D6A05C; --krem: #FAEDDA; --krem-tua: #F1DDBF; --putih: #FFFBF5; --merah: #C4462B; --hijau: #2F7A3A; }
+    :root { --coklat: #0E1F45; --coklat-muda: #2B4378; --emas: #C9A24E; --krem: #F6F4EF; --krem-tua: #E9E4D8; --putih: #FFFFFF; --merah: #C4462B; --hijau: #2F7A3A; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: var(--krem); color: var(--coklat); font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; }
     html, body { overflow-x: hidden; }
@@ -24,7 +24,7 @@
     /* Atas */
     .atas { position: sticky; top: 0; z-index: 5; background: var(--coklat); color: var(--krem); padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
     .atas h1 { font-size: 19px; margin: 0; flex: 1; }
-    .atas a, .atas button { color: var(--krem); background: rgba(250,237,218,.12); border: none; font-size: 12px; padding: 7px 11px; border-radius: 999px; text-decoration: none; }
+    .atas a, .atas button { color: var(--krem); background: rgba(255,255,255,.12); border: none; font-size: 12px; padding: 7px 11px; border-radius: 999px; text-decoration: none; }
     .ringkasan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 16px 4px; }
     .ringkasan div { background: var(--putih); border-radius: 12px; padding: 10px 6px; text-align: center; }
     .ringkasan b { display: block; font-size: 20px; font-family: 'Fraunces', serif; }
@@ -38,9 +38,9 @@
 
     /* Daftar */
     .daftar { padding: 8px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .item { background: var(--putih); border-radius: 14px; padding: 10px; display: flex; gap: 10px; align-items: center; box-shadow: 0 2px 6px rgba(76,44,21,.06); }
+    .item { background: var(--putih); border-radius: 14px; padding: 10px; display: flex; gap: 10px; align-items: center; box-shadow: 0 2px 6px rgba(14,31,69,.06); }
     .item.mati { opacity: .55; }
-    .thumb { width: 58px; height: 58px; border-radius: 10px; background: var(--krem-tua) center/cover no-repeat; flex: none; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 22px; color: rgba(76,44,21,.45); }
+    .thumb { width: 58px; height: 58px; border-radius: 10px; background: var(--krem-tua) center/cover no-repeat; flex: none; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 22px; color: rgba(14,31,69,.45); }
     .info { flex: 1; min-width: 0; cursor: pointer; }
     .info .nm { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .info .hg { font-size: 13px; color: var(--coklat-muda); font-weight: 600; }
@@ -59,7 +59,7 @@
     .saklar input:checked + i::before { transform: translateX(18px); }
     .kosong { text-align: center; padding: 40px 16px; opacity: .7; }
 
-    .fab { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 488px; border: none; background: var(--coklat); color: var(--krem); padding: 15px; border-radius: 14px; font-weight: 600; font-size: 15px; box-shadow: 0 6px 20px rgba(76,44,21,.35); z-index: 6; }
+    .fab { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 488px; border: none; background: var(--coklat); color: var(--krem); padding: 15px; border-radius: 14px; font-weight: 600; font-size: 15px; box-shadow: 0 6px 20px rgba(14,31,69,.35); z-index: 6; }
 
     /* Form */
     .lapisan { position: fixed; inset: 0; background: rgba(40,20,8,.45); z-index: 20; }
@@ -68,7 +68,7 @@
     .foto-edit { position: relative; aspect-ratio: 4/3; border-radius: 14px; background: var(--krem-tua) center/cover no-repeat; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; overflow: hidden; }
     .foto-edit .ajak { font-size: 13px; opacity: .7; text-align: center; }
     .foto-edit .tombol-foto { position: absolute; bottom: 10px; right: 10px; background: var(--coklat); color: var(--krem); border: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    .foto-edit .proses { position: absolute; inset: 0; background: rgba(250,237,218,.85); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+    .foto-edit .proses { position: absolute; inset: 0; background: rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center; font-weight: 600; }
     label.l { display: block; font-size: 13px; font-weight: 500; margin: 12px 0 5px; }
     .f { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--krem-tua); background: var(--putih); font: inherit; color: var(--coklat); outline: none; }
     .f:focus { border-color: var(--coklat-muda); }
@@ -92,7 +92,7 @@
     .tab button.aktif { background: var(--coklat); color: var(--krem); }
     .tab b { background: var(--merah); color: #fff; border-radius: 999px; font-size: 10px; padding: 1px 6px; margin-left: 4px; }
     /* Pesanan */
-    .psn { background: var(--putih); border-radius: 14px; padding: 12px; box-shadow: 0 2px 6px rgba(76,44,21,.06); font-size: 13px; }
+    .psn { background: var(--putih); border-radius: 14px; padding: 12px; box-shadow: 0 2px 6px rgba(14,31,69,.06); font-size: 13px; }
     .psn .kepala { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .psn .kepala b { font-size: 14px; }
     .psn .wkt { font-size: 11px; opacity: .6; }

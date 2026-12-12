@@ -18,7 +18,7 @@ for (const f of fs.readdirSync(akar)) {
 for (const f of fs.readdirSync(path.join(akar, 'static'))) fs.copyFileSync(path.join(akar, 'static', f), path.join(keluar, f));
 
 const KEPALA = `
-  <meta name="theme-color" content="#4C2C15">
+  <meta name="theme-color" content="#0E1F45">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
