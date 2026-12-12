@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JENJEN SNACK · Snack Kemasan Cimahi</title>
+  <meta name="description" content="Pesan snack kemasan JENJEN SNACK lewat HP. Jl. Sadarmanah Leuwi Gajah, Kota Cimahi.">
+  <meta name="theme-color" content="#4C2C15">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JenJen Snack">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JENJEN SNACK · Camilan enak, tinggal pesan">
+  <meta property="og:description" content="Snack kemasan pilihan. Pesan lewat HP, konfirmasi via WhatsApp.">
+  <meta property="og:image" content="banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    html, body { margin: 0; height: 100%; background: #FAEDDA; overflow: hidden; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+    #splash { position: fixed; inset: 0; background: #4C2C15; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; z-index: 2; transition: opacity .4s ease; font-family: system-ui, sans-serif; color: #FAEDDA; }
+    #splash.hilang { opacity: 0; pointer-events: none; }
+    #splash img { width: 160px; animation: denyut 1.6s ease-in-out infinite; }
+    .titik span { display: inline-block; width: 8px; height: 8px; margin: 0 4px; border-radius: 50%; background: #D6A05C; animation: lompat 1s infinite; }
+    .titik span:nth-child(2) { animation-delay: .15s } .titik span:nth-child(3) { animation-delay: .3s }
+    #cadangan { display: none; color: #FAEDDA; font-size: 14px; text-align: center; padding: 0 24px; }
+    #cadangan a { display: inline-block; margin-top: 10px; background: #D6A05C; color: #4C2C15; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    @keyframes denyut { 50% { transform: scale(1.05) } }
+    @keyframes lompat { 50% { transform: translateY(-6px); opacity: .5 } }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="logo-krem.png" alt="JenJen Snack">
+    <div class="titik"><span></span><span></span><span></span></div>
+    <div id="cadangan">Halaman belum muncul?<br><a id="linkLangsung" href="#" target="_top">Buka toko langsung</a></div>
+  </div>
+  <iframe id="toko" title="JENJEN SNACK" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <script>
+    // Ganti URL ini jika aplikasi Apps Script di-deploy ulang dengan link baru.
+    var URL_APLIKASI = 'https://script.google.com/macros/s/AKfycbx1cHkk7pdx6trvO2FCzwze4hckiTwSjf4R2gU7UZVq1--TEt8ctIj7XVWKVbs4Kvc7/exec';
+    // Teruskan ?admin dll. ke aplikasi, contoh: https://NAMA.github.io/jenjen/?admin
+    if (location.search) URL_APLIKASI += (URL_APLIKASI.indexOf('?') < 0 ? '?' : '&') + location.search.slice(1);
+    var frame = document.getElementById('toko');
+    var splash = document.getElementById('splash');
+    document.getElementById('linkLangsung').href = URL_APLIKASI;
+    frame.addEventListener('load', function () { setTimeout(function () { splash.classList.add('hilang'); }, 600); });
+    setTimeout(function () { document.getElementById('cadangan').style.display = 'block'; }, 8000);
+    frame.src = URL_APLIKASI;
+  </script>
+</body>
+</html>
