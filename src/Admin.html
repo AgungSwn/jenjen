@@ -87,9 +87,9 @@
     .btn-hapus.yakin { background: var(--merah); color: #fff; }
     .galat { background: #FBE3DC; color: #8A2A12; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-top: 12px; }
     /* Tab */
-    .tab { display: flex; gap: 6px; padding: 10px 16px 8px; position: sticky; top: 52px; z-index: 4; background: var(--krem); overflow-x: auto; scrollbar-width: none; }
+    .tab { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 8px; background: var(--krem); }
     .tab::-webkit-scrollbar { display: none; }
-    .tab button { flex: none; padding-left: 14px !important; padding-right: 14px !important; border: none; background: var(--krem-tua); color: var(--coklat); padding: 9px 4px; border-radius: 10px; font-weight: 600; font-size: 13px; }
+    .tab button { flex: none; padding-left: 12px !important; padding-right: 12px !important; border: none; background: var(--krem-tua); color: var(--coklat); padding: 9px 4px; border-radius: 10px; font-weight: 600; font-size: 13px; }
     .tab button.aktif { background: var(--coklat); color: var(--krem); }
     .tab b { background: var(--merah); color: #fff; border-radius: 999px; font-size: 10px; padding: 1px 6px; margin-left: 4px; }
     /* Pesanan */
@@ -176,10 +176,10 @@
       <button data-tab="Dashboard" class="aktif">Dashboard</button>
       <button data-tab="Produk">Produk</button>
       <button data-tab="Pesanan">Pesanan<span id="badgeBaru"></span></button>
+      <button data-tab="Banner">Banner</button>
       <button data-tab="Pelanggan">Pelanggan</button>
       <button data-tab="Pembelian">Pembelian</button>
       <button data-tab="Laporan">Laporan</button>
-      <button data-tab="Banner">Banner</button>
       <button data-tab="Pengaturan">Pengaturan</button>
     </div>
     <div id="tabDashboard"><div class="kosong">Memuat...</div></div>
