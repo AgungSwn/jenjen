@@ -220,6 +220,12 @@
     .judul-bagian h3 { font-size: 19px; color: var(--coklat); }
     .judul-bagian small { color: #8A93A8; opacity: 1; }
     .kategori { gap: 8px; padding: 2px 18px 6px; }
+    .kat-wadah { display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+    .kat-wadah .kategori { flex: 1; min-width: 0; padding-left: 2px; padding-right: 2px; scroll-behavior: smooth; }
+    .panah-kat { flex: none; width: 32px; height: 36px; margin-bottom: 4px; border: none; border-radius: 999px; background: var(--coklat); color: var(--emas); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(14,31,69,.15); }
+    .panah-kat svg { width: 18px; height: 18px; }
+    .panah-kat:disabled { background: #E9E4D8; color: rgba(14,31,69,.3); box-shadow: none; cursor: default; }
+    .kat-wadah.pas .panah-kat { display: none; }
     .chip { width: auto; flex-direction: row; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--garis); background: #fff; font-size: 13px; color: #3A4560; font-weight: 500; }
     .chip.aktif { background: var(--coklat); border-color: var(--coklat); color: #fff; font-weight: 500; box-shadow: 0 4px 12px rgba(14,31,69,.2); }
 
@@ -316,7 +322,11 @@
     </section>
 
     <div class="judul-bagian"><h3>Kategori</h3></div>
-    <div class="kategori" id="kategori"></div>
+    <div class="kat-wadah pas" id="katWadah">
+      <button class="panah-kat" id="katKiri" type="button" aria-label="Geser kategori ke kiri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="kategori" id="kategori"></div>
+      <button class="panah-kat" id="katKanan" type="button" aria-label="Geser kategori ke kanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
 
     <div class="judul-bagian"><h3 id="judulGrid">Semua snack</h3><small id="jumlahGrid"></small></div>
     <main class="grid" id="grid"><div class="memuat" style="grid-column:1/-1">Memuat produk...</div></main>
@@ -461,7 +471,20 @@
       var teks = k === CHIP_LARIS ? 'Terlaris' : k === CHIP_PROMO ? 'Promo' : k;
       return '<button class="chip' + (k === kategoriAktif ? ' aktif' : '') + '" data-k="' + esc(k) + '">' + esc(teks) + '</button>';
     }).join('');
+    cekPanahKat();
   }
+  /* Panah geser deretan kategori: muncul hanya jika kategori tidak muat di layar. */
+  function cekPanahKat() {
+    var k = $('kategori'), maks = k.scrollWidth - k.clientWidth;
+    $('katWadah').classList.toggle('pas', maks <= 2);
+    $('katKiri').disabled = k.scrollLeft <= 2;
+    $('katKanan').disabled = k.scrollLeft >= maks - 2;
+  }
+  $('katKiri').addEventListener('click', function () { $('kategori').scrollBy({ left: -$('kategori').clientWidth * 0.7, behavior: 'smooth' }); });
+  $('katKanan').addEventListener('click', function () { $('kategori').scrollBy({ left: $('kategori').clientWidth * 0.7, behavior: 'smooth' }); });
+  $('kategori').addEventListener('scroll', cekPanahKat, { passive: true });
+  $('kategori').addEventListener('wheel', function (e) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && this.scrollWidth > this.clientWidth) { this.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  window.addEventListener('resize', cekPanahKat);
   function ikonKategori(k) {
     if (k === 'Semua') return '🛍️';
     if (k === CHIP_LARIS) return '🔥';
@@ -585,6 +608,7 @@
     tabAktif = t;
     document.querySelectorAll('.tab').forEach(function (el) { el.classList.toggle('aktif', el.id === 'tab-' + t); });
     document.querySelectorAll('#navBawah button').forEach(function (b) { b.classList.toggle('aktif', b.getAttribute('data-tab') === t); });
+    if (t === 'beranda') setTimeout(cekPanahKat, 0);
     if (t === 'keranjang') renderKeranjang();
     if (t === 'pesanan') { renderPesanan(); segarkanStatus(); }
     if (t === 'akun') renderAkun();
