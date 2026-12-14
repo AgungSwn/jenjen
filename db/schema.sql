@@ -124,3 +124,12 @@ CREATE TABLE pemasok (
   dibuat timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE pembelian ADD COLUMN pemasok_id integer REFERENCES pemasok(id) ON DELETE SET NULL;
+
+-- Banner promo/iklan diatur dari tab Banner di admin (2026-12-14).
+ALTER TABLE banner
+  ADD COLUMN IF NOT EXISTS label text NOT NULL DEFAULT 'PROMO',   -- tulisan kecil di pojok banner; kosong = tanpa label
+  ADD COLUMN IF NOT EXISTS link text NOT NULL DEFAULT '',          -- 'produk:P001' atau https://...
+  ADD COLUMN IF NOT EXISTS urutan integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS mulai date,                             -- NULL = langsung tampil
+  ADD COLUMN IF NOT EXISTS sampai date;                            -- NULL = tanpa batas
+UPDATE banner SET urutan = id WHERE urutan = 0;
