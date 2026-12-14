@@ -132,6 +132,21 @@
     .item-beli .f { padding: 9px 10px; font-size: 13px; }
     .item-beli button { border: none; background: none; color: var(--merah); font-size: 18px; }
     .peringatan { background: #FFF4D6; color: #6B4E00; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin: 12px 16px 0; }
+    /* Banner */
+    .bnr { background: var(--putih); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(14,31,69,.06); }
+    .bnr.mati { opacity: .55; }
+    .bnr-gbr { aspect-ratio: 5 / 2; background: linear-gradient(135deg, #0E1F45, #1D3570) center/cover no-repeat; color: #fff; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+    .bnr-gbr.ada::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,31,69,.85), rgba(14,31,69,.2)); }
+    .bnr-gbr.polos::before { display: none; }
+    .bnr-gbr > * { position: relative; }
+    .bnr-gbr .tg { align-self: flex-start; border: 1px solid var(--emas); color: var(--emas); font-size: 10px; letter-spacing: 1.2px; padding: 1px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .bnr-gbr b { font-size: 17px; line-height: 1.25; max-width: 80%; }
+    .bnr-gbr small { font-size: 12px; color: #E6D3A3; max-width: 80%; margin-top: 3px; }
+    .bnr-bawah { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+    .bnr-bawah .ket { flex: 1; min-width: 0; font-size: 12px; cursor: pointer; }
+    .bnr-bawah .ket div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .7; }
+    .geser { width: 32px; height: 32px; border-radius: 9px; border: none; background: var(--krem-tua); color: var(--coklat); font-size: 15px; font-weight: 700; }
+    .geser:disabled { opacity: .3; }
     .form-atur { padding: 6px 16px 30px; }
     #toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: var(--coklat); color: var(--krem); padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 50; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90%; text-align: center; }
     h1, h2, .serif { font-weight: 600; letter-spacing: -.2px; }
@@ -164,6 +179,7 @@
       <button data-tab="Pelanggan">Pelanggan</button>
       <button data-tab="Pembelian">Pembelian</button>
       <button data-tab="Laporan">Laporan</button>
+      <button data-tab="Banner">Banner</button>
       <button data-tab="Pengaturan">Pengaturan</button>
     </div>
     <div id="tabDashboard"><div class="kosong">Memuat...</div></div>
@@ -188,6 +204,11 @@
       <div class="alat"><div class="filter" id="filterPesanan"></div></div>
       <div class="daftar" id="daftarPesanan"><div class="kosong">Memuat...</div></div>
     </div>
+    <div id="tabBanner" class="tersembunyi">
+      <div class="peringatan" style="background:var(--putih);color:var(--coklat)">Banner tampil berganti-ganti di atas beranda toko. Urutan di sini = urutan tampil. Gambar tanpa judul tampil penuh sebagai iklan (ukuran ideal 1200 x 480 piksel).</div>
+      <div class="daftar" id="daftarBanner"><div class="kosong">Memuat...</div></div>
+      <button class="fab" onclick="formBanner()">+ Tambah Banner</button>
+    </div>
     <div id="tabPengaturan" class="tersembunyi">
       <form class="form-atur" id="formAtur" onsubmit="simpanAtur(event)"><div class="kosong">Memuat...</div></form>
     </div>
@@ -196,6 +217,7 @@
   <div id="wadahForm"></div>
   <div id="toast"></div>
   <input type="file" id="pilihFoto" accept="image/*" class="tersembunyi">
+  <input type="file" id="pilihGambarBanner" accept="image/*" class="tersembunyi">
 
 <script>
   var TOKEN = '', PRODUK = [], KATEGORI = [], filterAktif = 'Semua', EDIT = null;
@@ -416,12 +438,13 @@
     var b = e.target.closest('[data-tab]'); if (!b) return;
     TAB = b.getAttribute('data-tab');
     this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('aktif', x === b); });
-    ['Dashboard', 'Produk', 'Pesanan', 'Pelanggan', 'Pembelian', 'Laporan', 'Pengaturan'].forEach(function (t) { $('tab' + t).classList.toggle('tersembunyi', t !== TAB); });
+    ['Dashboard', 'Produk', 'Pesanan', 'Pelanggan', 'Pembelian', 'Laporan', 'Banner', 'Pengaturan'].forEach(function (t) { $('tab' + t).classList.toggle('tersembunyi', t !== TAB); });
     window.scrollTo(0, 0);
     if (TAB === 'Dashboard') muatDashboard();
     if (TAB === 'Pelanggan') muatPelanggan();
     if (TAB === 'Pembelian') muatPembelian();
     if (TAB === 'Laporan') muatLaporan();
+    if (TAB === 'Banner') muatBanner();
     if (TAB === 'Pesanan') muatPesanan();
     if (TAB === 'Pengaturan') muatAtur();
   });
@@ -465,6 +488,154 @@
     server('adminUbahStatusPesanan', [TOKEN, id, sel.value], function () { toast('Status ' + id + ': ' + o.status); muatPesanan(); },
       function (m) { o.status = lama; renderPesanan(); toast(m); });
   });
+
+  /* ---------- Banner promo / iklan ---------- */
+  var BANNER = [], BANNER_PRODUK = [], EDIT_B = null;
+  var LABEL_BANNER = ['PROMO', 'BARU', 'DISKON', 'IKLAN', ''];
+  function muatBanner() {
+    server('adminDaftarBanner', [TOKEN], function (d) { BANNER = d.banner; BANNER_PRODUK = d.produk; renderBanner(); });
+  }
+  function statusBanner(b) {
+    if (!b.aktif) return 'Disembunyikan';
+    if (b.lewat) return 'Sudah berakhir ' + tglPendek(b.sampai);
+    if (b.belum) return 'Mulai tampil ' + tglPendek(b.mulai);
+    return 'Tampil' + (b.sampai ? ' s/d ' + tglPendek(b.sampai) : '');
+  }
+  function ketLink(l) {
+    if (!l) return 'Tanpa link';
+    if (l.indexOf('produk:') === 0) { var id = l.slice(7), p = BANNER_PRODUK.filter(function (x) { return x.id === id; })[0]; return 'Buka produk ' + (p ? p.nama : id); }
+    return 'Buka ' + l.replace(/^https?:\/\//, '');
+  }
+  function htmlGbrBanner(b) {
+    var polos = b.gambar && !b.judul && !b.subjudul;
+    return '<div class="bnr-gbr' + (b.gambar ? ' ada' : '') + (polos ? ' polos' : '') + '"' + (b.gambar ? ' style="background-image:url(\'' + esc(b.gambar) + '\')"' : '') + '>' +
+      (b.label && !polos ? '<span class="tg">' + esc(b.label) + '</span>' : '') +
+      (b.judul ? '<b>' + esc(b.judul) + '</b>' : '') + (b.subjudul ? '<small>' + esc(b.subjudul) + '</small>' : '') +
+      (!b.gambar && !b.judul ? '<small>Belum ada judul atau gambar</small>' : '') + '</div>';
+  }
+  function renderBanner() {
+    if (!BANNER.length) { $('daftarBanner').innerHTML = '<div class="kosong">Belum ada banner. Tekan "+ Tambah Banner" untuk pasang promo atau iklan.</div>'; return; }
+    $('daftarBanner').innerHTML = BANNER.map(function (b, i) {
+      var tampil = b.aktif && !b.lewat && !b.belum;
+      return '<div class="bnr' + (tampil ? '' : ' mati') + '"><div data-ubah-b="' + b.id + '" style="cursor:pointer">' + htmlGbrBanner(b) + '</div>' +
+        '<div class="bnr-bawah"><div class="ket" data-ubah-b="' + b.id + '"><b>' + esc(statusBanner(b)) + '</b><div>' + esc(ketLink(b.link)) + '</div></div>' +
+        '<button class="geser" data-geser="-1" data-i="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Naikkan">&#8593;</button>' +
+        '<button class="geser" data-geser="1" data-i="' + i + '"' + (i < BANNER.length - 1 ? '' : ' disabled') + ' aria-label="Turunkan">&#8595;</button>' +
+        '<label class="saklar" title="Tampil di toko"><input type="checkbox" data-aktif-b="' + b.id + '"' + (b.aktif ? ' checked' : '') + '><i></i></label></div></div>';
+    }).join('');
+  }
+  $('daftarBanner').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-geser]');
+    if (g) {
+      var i = Number(g.getAttribute('data-i')), j = i + Number(g.getAttribute('data-geser'));
+      if (j < 0 || j >= BANNER.length) return;
+      var t = BANNER[i]; BANNER[i] = BANNER[j]; BANNER[j] = t; renderBanner();
+      server('adminUrutBanner', [TOKEN, BANNER.map(function (b) { return b.id; })], function () { toast('Urutan disimpan'); }, function (m) { toast(m); muatBanner(); });
+      return;
+    }
+    var u = e.target.closest('[data-ubah-b]');
+    if (u) formBanner(Number(u.getAttribute('data-ubah-b')));
+  });
+  $('daftarBanner').addEventListener('change', function (e) {
+    var c = e.target.closest('[data-aktif-b]'); if (!c) return;
+    var id = Number(c.getAttribute('data-aktif-b')), b = BANNER.filter(function (x) { return x.id === id; })[0], nilai = c.checked;
+    b.aktif = nilai; renderBanner();
+    server('adminUbahBanner', [TOKEN, id, nilai], function () { toast(nilai ? 'Banner ditampilkan' : 'Banner disembunyikan'); }, function (m) { b.aktif = !nilai; renderBanner(); toast(m); });
+  });
+
+  function formBanner(id) {
+    var asal = BANNER.filter(function (x) { return x.id === id; })[0];
+    EDIT_B = asal ? JSON.parse(JSON.stringify(asal)) : { id: null, judul: '', subjudul: '', gambar: '', gambarAsli: '', label: 'PROMO', link: '', mulai: '', sampai: '', aktif: true };
+    var x = EDIT_B, jenis = !x.link ? '' : x.link.indexOf('produk:') === 0 ? 'produk' : 'web';
+    var lbl = LABEL_BANNER.indexOf(x.label) > -1 ? LABEL_BANNER : LABEL_BANNER.concat([x.label]);
+    $('wadahForm').innerHTML = '<div class="lapisan" onclick="tutupFormBanner()"></div><div class="panel">' +
+      '<h2>' + (x.id ? 'Ubah Banner' : 'Tambah Banner') + '</h2>' +
+      '<div id="pratinjauB"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="tombol-kecil" onclick="$(\'pilihGambarBanner\').click()" id="btnGbrB">' + (x.gambar ? 'Ganti gambar' : 'Pasang gambar') + '</button>' +
+        '<button type="button" class="tombol-kecil" id="btnBuangGbrB" onclick="buangGambarBanner()"' + (x.gambar ? '' : ' style="display:none"') + '>Buang gambar</button></div>' +
+      '<div class="kecil">Opsional. Ukuran ideal 1200 x 480 piksel. Gambar tanpa judul dan keterangan tampil penuh tanpa tulisan.</div>' +
+      '<form onsubmit="simpanBanner(event)">' +
+      '<label class="l" for="bJudul">Judul</label><input class="f" id="bJudul" maxlength="80" placeholder="Gratis ongkir se-Cimahi" value="' + esc(x.judul) + '">' +
+      '<label class="l" for="bSub">Keterangan</label><input class="f" id="bSub" maxlength="140" placeholder="Untuk belanja min. Rp50.000" value="' + esc(x.subjudul) + '">' +
+      '<label class="l">Label kecil</label><div class="label-pilih" id="bLabel">' +
+        lbl.map(function (l) { return '<button type="button" class="chip' + (x.label === l ? ' aktif' : '') + '" data-l="' + esc(l) + '">' + (esc(l) || 'Tanpa label') + '</button>'; }).join('') + '</div>' +
+      '<label class="l" for="bJenisLink">Saat banner ditekan</label><select class="f" id="bJenisLink">' +
+        '<option value="">Tidak terjadi apa-apa</option><option value="produk"' + (jenis === 'produk' ? ' selected' : '') + '>Buka produk di toko</option>' +
+        '<option value="web"' + (jenis === 'web' ? ' selected' : '') + '>Buka link (web, WhatsApp, Instagram)</option></select>' +
+      '<select class="f" id="bProduk" style="margin-top:8px' + (jenis === 'produk' ? '' : ';display:none') + '"><option value="">Pilih produk...</option>' +
+        BANNER_PRODUK.map(function (p) { return '<option value="' + esc(p.id) + '"' + (x.link === 'produk:' + p.id ? ' selected' : '') + '>' + esc(p.nama) + '</option>'; }).join('') + '</select>' +
+      '<input class="f" id="bUrl" type="url" inputmode="url" placeholder="https://..." style="margin-top:8px' + (jenis === 'web' ? '' : ';display:none') + '" value="' + esc(jenis === 'web' ? x.link : '') + '">' +
+      '<div class="dua"><div><label class="l" for="bMulai">Mulai tampil</label><input class="f" id="bMulai" type="date" value="' + esc(x.mulai) + '"></div>' +
+        '<div><label class="l" for="bSampai">Tampil sampai</label><input class="f" id="bSampai" type="date" value="' + esc(x.sampai) + '"></div></div>' +
+      '<div class="kecil">Kosongkan tanggal jika banner tampil terus. Cocok untuk iklan berjangka.</div>' +
+      '<div class="baris-saklar"><div><b style="font-size:14px">Tampil di toko</b><small>Matikan untuk menyembunyikan sementara</small></div>' +
+        '<label class="saklar"><input type="checkbox" id="bAktif"' + (x.aktif ? ' checked' : '') + '><i></i></label></div>' +
+      '<div class="galat tersembunyi" id="galatBanner"></div>' +
+      '<button class="btn-utama" id="btnSimpanB" type="submit">Simpan</button>' +
+      (x.id ? '<button class="btn-hapus" type="button" id="btnHapusB" onclick="hapusBanner()">Hapus banner</button>' : '') +
+      '<button class="btn-teks" type="button" onclick="tutupFormBanner()">Batal</button></form></div>';
+    pratinjauBanner();
+    ['bJudul', 'bSub'].forEach(function (k) { $(k).addEventListener('input', pratinjauBanner); });
+    $('bLabel').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-l]'); if (!b) return;
+      EDIT_B.label = b.getAttribute('data-l');
+      this.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('aktif', c === b); });
+      pratinjauBanner();
+    });
+    $('bJenisLink').addEventListener('change', function () {
+      $('bProduk').style.display = this.value === 'produk' ? '' : 'none';
+      $('bUrl').style.display = this.value === 'web' ? '' : 'none';
+    });
+  }
+  function tutupFormBanner() { $('wadahForm').innerHTML = ''; EDIT_B = null; }
+  function pratinjauBanner(proses) {
+    if (!EDIT_B || !$('pratinjauB')) return;
+    var b = { gambar: EDIT_B.gambar, judul: $('bJudul') ? $('bJudul').value.trim() : EDIT_B.judul, subjudul: $('bSub') ? $('bSub').value.trim() : EDIT_B.subjudul, label: EDIT_B.label };
+    $('pratinjauB').innerHTML = '<div style="border-radius:14px;overflow:hidden;position:relative">' + htmlGbrBanner(b) +
+      (proses ? '<div class="proses" style="position:absolute;inset:0;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-weight:600">' + proses + '</div>' : '') + '</div>';
+    if ($('btnGbrB')) { $('btnGbrB').textContent = EDIT_B.gambar ? 'Ganti gambar' : 'Pasang gambar'; $('btnBuangGbrB').style.display = EDIT_B.gambar ? '' : 'none'; }
+  }
+  function buangGambarBanner() { EDIT_B.gambar = ''; EDIT_B.gambarAsli = ''; pratinjauBanner(); }
+
+  /** Gambar banner diperkecil (lebar maks 1200px) lalu diunggah ke tabel foto. */
+  $('pilihGambarBanner').addEventListener('change', function () {
+    var file = this.files && this.files[0]; this.value = '';
+    if (!file || !EDIT_B) return;
+    pratinjauBanner('Memproses gambar...');
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var s = Math.min(1, 1200 / img.width);
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      var dataUrl = c.toDataURL('image/jpeg', 0.85);
+      EDIT_B.gambar = dataUrl; EDIT_B.mengunggah = true; pratinjauBanner('Mengunggah...');
+      server('adminUnggahFoto', [TOKEN, dataUrl], function (r) {
+        if (!EDIT_B) return; EDIT_B.mengunggah = false; EDIT_B.gambarAsli = r.fotoAsli; EDIT_B.gambar = r.foto; pratinjauBanner(); toast('Gambar terunggah');
+      }, function (m) { if (!EDIT_B) return; EDIT_B.mengunggah = false; EDIT_B.gambar = ''; EDIT_B.gambarAsli = ''; pratinjauBanner(); toast(m); });
+    };
+    img.onerror = function () { pratinjauBanner(); toast('File bukan gambar.'); };
+    img.src = url;
+  });
+
+  function simpanBanner(e) {
+    e.preventDefault();
+    if (EDIT_B.mengunggah) { toast('Tunggu gambar selesai diunggah.'); return; }
+    var jenis = $('bJenisLink').value, link = '';
+    if (jenis === 'produk') { if (!$('bProduk').value) { toast('Pilih produknya dulu.'); return; } link = 'produk:' + $('bProduk').value; }
+    if (jenis === 'web') { link = $('bUrl').value.trim(); if (!link) { toast('Isi link-nya dulu.'); return; } }
+    var data = { id: EDIT_B.id, judul: $('bJudul').value, subjudul: $('bSub').value, gambarAsli: EDIT_B.gambarAsli, label: EDIT_B.label,
+      link: link, mulai: $('bMulai').value, sampai: $('bSampai').value, aktif: $('bAktif').checked };
+    var b = $('btnSimpanB'); b.disabled = true; b.textContent = 'Menyimpan...'; $('galatBanner').classList.add('tersembunyi');
+    server('adminSimpanBanner', [TOKEN, data], function () { toast(data.id ? 'Banner disimpan' : 'Banner ditambahkan'); tutupFormBanner(); muatBanner(); },
+      function (m) { b.disabled = false; b.textContent = 'Simpan'; $('galatBanner').textContent = m; $('galatBanner').classList.remove('tersembunyi'); });
+  }
+  function hapusBanner() {
+    var b = $('btnHapusB');
+    if (!b.classList.contains('yakin')) { b.classList.add('yakin'); b.textContent = 'Tekan sekali lagi untuk menghapus'; setTimeout(function () { if (b) { b.classList.remove('yakin'); b.textContent = 'Hapus banner'; } }, 4000); return; }
+    b.disabled = true; b.textContent = 'Menghapus...';
+    server('adminHapusBanner', [TOKEN, EDIT_B.id], function () { toast('Banner dihapus'); tutupFormBanner(); muatBanner(); }, function (m) { b.disabled = false; toast(m); });
+  }
 
   /* ---------- Dashboard ---------- */
   function tglPendek(t) { var b = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; var p = String(t).split('-'); return Number(p[2]) + ' ' + b[Number(p[1]) - 1]; }

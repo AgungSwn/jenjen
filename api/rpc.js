@@ -11,7 +11,8 @@ const BOLEH = [
   'adminDaftarPesanan', 'adminUbahStatusPesanan', 'adminImpor',
   'adminAmbilPengaturan', 'adminSimpanPengaturan',
   'daftarPelanggan', 'masukPelanggan', 'ubahPelanggan', 'adminDaftarPelanggan',
-  'adminSimpanPembelian', 'adminDaftarPembelian', 'adminHapusPembelian', 'adminLaporan', 'adminDashboard', 'adminSimpanPemasok'
+  'adminSimpanPembelian', 'adminDaftarPembelian', 'adminHapusPembelian', 'adminLaporan', 'adminDashboard', 'adminSimpanPemasok',
+  'adminDaftarBanner', 'adminSimpanBanner', 'adminUbahBanner', 'adminHapusBanner', 'adminUrutBanner'
 ];
 
 
